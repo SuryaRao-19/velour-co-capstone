@@ -1,0 +1,18 @@
+{
+  "name": "velour-commerce",
+  "version": "1.0.0",
+  "description": "VELOUR.CO — Editorial Fashion & Apparel E-Commerce Platform (MERN Capstone Project 03)",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "docs": "npm run docs --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
