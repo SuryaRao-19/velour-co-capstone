@@ -35,19 +35,27 @@ export default function ProfilePage() {
 
   const handleAddAddr = async (e) => {
     e.preventDefault();
-    const updated = [...addresses, { ...newAddr, isDefault: addresses.length === 0 }];
-    await updateProfile({ addresses: updated });
-    setAddresses(updated);
-    setShowAddr(false);
-    setNewAddr({ fullName: '', addressLine: '', city: '', state: '', postalCode: '', phone: '' });
-    toast.success('Address saved');
+    try {
+      const updated = [...addresses, { ...newAddr, isDefault: addresses.length === 0 }];
+      await updateProfile({ addresses: updated });
+      setAddresses(updated);
+      setShowAddr(false);
+      setNewAddr({ fullName: '', addressLine: '', city: '', state: '', postalCode: '', phone: '' });
+      toast.success('Address saved');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not save address');
+    }
   };
 
   const handleDeleteAddr = async (idx) => {
-    const updated = addresses.filter((_, i) => i !== idx);
-    await updateProfile({ addresses: updated });
-    setAddresses(updated);
-    toast.success('Address removed');
+    try {
+      const updated = addresses.filter((_, i) => i !== idx);
+      await updateProfile({ addresses: updated });
+      setAddresses(updated);
+      toast.success('Address removed');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not remove address');
+    }
   };
 
   return (
@@ -105,13 +113,13 @@ export default function ProfilePage() {
           {showAddr && (
             <form onSubmit={handleAddAddr} className="space-y-2.5 p-4 rounded-2xl bg-[#F7F6F5]">
               <input required placeholder="Full Name" value={newAddr.fullName} onChange={(e) => setNewAddr({ ...newAddr, fullName: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-white text-xs" />
-              <input required placeholder="Street Address" value={newAddr.addressLine} onChange={(e) => setNewAddr({ ...newAddr, addressLine: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-white text-xs" />
+              <input required placeholder="House / Street Address" value={newAddr.addressLine} onChange={(e) => setNewAddr({ ...newAddr, addressLine: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-white text-xs" />
               <div className="grid grid-cols-3 gap-2">
-                <input required placeholder="City" value={newAddr.city} onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
-                <input required placeholder="State" value={newAddr.state} onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
-                <input required placeholder="Zip" value={newAddr.postalCode} onChange={(e) => setNewAddr({ ...newAddr, postalCode: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
+                <input required placeholder="City (e.g. Mumbai)" value={newAddr.city} onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
+                <input required placeholder="State (e.g. Maharashtra)" value={newAddr.state} onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
+                <input required maxLength={6} placeholder="PIN Code (400050)" value={newAddr.postalCode} onChange={(e) => setNewAddr({ ...newAddr, postalCode: e.target.value })} className="px-3 py-2 rounded-xl bg-white text-xs" />
               </div>
-              <input required placeholder="Phone" value={newAddr.phone} onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-white text-xs" />
+              <input required placeholder="Mobile (+91 98201 44510)" value={newAddr.phone} onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-white text-xs" />
               <button type="submit" className="px-4 py-2 rounded-full bg-black text-white text-xs font-bold cursor-pointer">Save Address</button>
             </form>
           )}

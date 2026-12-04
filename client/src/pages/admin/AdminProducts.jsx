@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Edit3, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import API from '../../services/api';
+import { formatINR } from '../../utils/currency';
 
 export default function AdminProducts() {
   const [products, setProducts] = useState([]);
@@ -13,6 +14,7 @@ export default function AdminProducts() {
     title: '',
     description: '',
     price: '',
+    compareAtPrice: '',
     category: '',
     dressStyle: 'Casual',
     stock: 10,
@@ -22,10 +24,12 @@ export default function AdminProducts() {
   });
 
   const loadAll = () => {
-    Promise.all([API.get('/api/products?limit=100'), API.get('/api/categories')]).then(([p, c]) => {
-      setProducts(p.data.products || []);
-      setCategories(c.data || []);
-    });
+    Promise.all([API.get('/api/products?limit=100'), API.get('/api/categories')])
+      .then(([p, c]) => {
+        setProducts(p.data.products || []);
+        setCategories(c.data || []);
+      })
+      .catch(() => toast.error('Could not load inventory'));
   };
 
   useEffect(() => {
@@ -38,6 +42,7 @@ export default function AdminProducts() {
       title: '',
       description: '',
       price: '',
+      compareAtPrice: '',
       category: categories[0]?._id || '',
       dressStyle: 'Casual',
       stock: 15,
@@ -54,6 +59,7 @@ export default function AdminProducts() {
       title: p.title,
       description: p.description,
       price: p.price,
+      compareAtPrice: p.compareAtPrice || '',
       category: p.category?._id || p.category,
       dressStyle: p.dressStyle || 'Casual',
       stock: p.stock,
@@ -66,28 +72,37 @@ export default function AdminProducts() {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    const payload = {
-      ...form,
-      price: Number(form.price),
-      stock: Number(form.stock),
-      images: [form.imageUrl],
-    };
-    if (editing) {
-      await API.put(`/api/products/${editing._id}`, payload);
-      toast.success('Product updated');
-    } else {
-      await API.post('/api/products', payload);
-      toast.success('Product added');
+    try {
+      const payload = {
+        ...form,
+        price: Number(form.price),
+        compareAtPrice: Number(form.compareAtPrice) || 0,
+        stock: Number(form.stock),
+        images: [form.imageUrl],
+      };
+      if (editing) {
+        await API.put(`/api/products/${editing._id}`, payload);
+        toast.success('Product updated');
+      } else {
+        await API.post('/api/products', payload);
+        toast.success('Product added');
+      }
+      setModalOpen(false);
+      loadAll();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not save product');
     }
-    setModalOpen(false);
-    loadAll();
   };
 
   const confirmDelete = async () => {
-    await API.delete(`/api/products/${deleteTarget._id}`);
-    toast.success('Product deleted');
-    setDeleteTarget(null);
-    loadAll();
+    try {
+      await API.delete(`/api/products/${deleteTarget._id}`);
+      toast.success('Product deleted');
+      setDeleteTarget(null);
+      loadAll();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not delete product');
+    }
   };
 
   return (
@@ -132,7 +147,7 @@ export default function AdminProducts() {
                   <span className="font-bold text-black">{p.title}</span>
                 </td>
                 <td className="py-3 px-4">{p.dressStyle}</td>
-                <td className="py-3 px-4 font-bold tabular-nums">${p.price}</td>
+                <td className="py-3 px-4 font-bold tabular-nums">{formatINR(p.price)}</td>
                 <td className="py-3 px-4">{p.stock}</td>
                 <td className="py-3 px-4 text-right space-x-2">
                   <button type="button" onClick={() => openEdit(p)} className="p-1.5 hover:bg-[#F0F0F0] rounded-lg cursor-pointer"><Edit3 className="w-4 h-4" /></button>
@@ -154,9 +169,10 @@ export default function AdminProducts() {
             <form onSubmit={handleSave} className="space-y-3 text-xs">
               <input required placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
               <textarea required rows={2} placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full px-4 py-2.5 rounded-2xl bg-[#F0F0F0]" />
-              <div className="grid grid-cols-2 gap-2">
-                <input required type="number" placeholder="Price" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
-                <input required type="number" placeholder="Stock" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
+              <div className="grid grid-cols-3 gap-2">
+                <input required type="number" min="1" placeholder="Price (₹)" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
+                <input type="number" min="0" placeholder="MRP (₹)" value={form.compareAtPrice} onChange={(e) => setForm({ ...form, compareAtPrice: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
+                <input required type="number" min="0" placeholder="Stock" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="px-4 py-2.5 rounded-full bg-[#F0F0F0]">

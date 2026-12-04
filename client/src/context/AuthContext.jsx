@@ -31,6 +31,8 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('velour_user');
+    localStorage.removeItem('velour_cart');
+    window.dispatchEvent(new Event('velour:logout'));
   };
 
   const updateProfile = async (profileData) => {

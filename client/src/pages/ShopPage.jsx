@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, Check, ChevronRight, Search } from 'lucide-react';
 import API from '../services/api';
@@ -18,105 +18,21 @@ const COLOR_FILTERS = [
 const SIZE_FILTERS = ['Small', 'Medium', 'Large', 'X-Large', 'One Size'];
 const STYLE_FILTERS = ['All', 'Casual', 'Formal', 'Streetwear', 'Athletic'];
 
-export default function ShopPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [pages, setPages] = useState(1);
-  const [totalProducts, setTotalProducts] = useState(0);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-
-  const keyword = searchParams.get('keyword') || '';
-  const category = searchParams.get('category') || 'all';
-  const style = searchParams.get('style') || 'All';
-  const color = searchParams.get('color') || 'All';
-  const size = searchParams.get('size') || 'All';
-  const sort = searchParams.get('sort') || 'newest';
-  const newArrivals = searchParams.get('newArrivals') || '';
-  const minPrice = searchParams.get('minPrice') || '';
-  const maxPrice = searchParams.get('maxPrice') || '';
-  const page = Number(searchParams.get('page')) || 1;
-
-  const [localMin, setLocalMin] = useState(minPrice);
-  const [localMax, setLocalMax] = useState(maxPrice);
-
-  useEffect(() => {
-    API.get('/api/categories')
-      .then(({ data }) => setCategories(data))
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    const params = new URLSearchParams();
-    if (keyword) params.set('keyword', keyword);
-    if (category !== 'all') params.set('category', category);
-    if (style !== 'All') params.set('style', style);
-    if (color !== 'All') params.set('color', color);
-    if (size !== 'All') params.set('size', size);
-    if (newArrivals === 'true') params.set('newArrivals', 'true');
-    if (minPrice) params.set('minPrice', minPrice);
-    if (maxPrice) params.set('maxPrice', maxPrice);
-    if (sort) params.set('sort', sort);
-    params.set('page', page);
-    params.set('limit', 12);
-
-    API.get(`/api/products?${params.toString()}`)
-      .then(({ data }) => {
-        if (active) {
-          setProducts(data.products || []);
-          setPages(data.pages || 1);
-          setTotalProducts(data.totalProducts || 0);
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [keyword, category, style, color, size, newArrivals, minPrice, maxPrice, sort, page]);
-
-  const updateFilter = (key, value) => {
-    const next = new URLSearchParams(searchParams);
-    if (value && value !== 'all' && value !== 'All') {
-      next.set(key, value);
-    } else {
-      next.delete(key);
-    }
-    next.set('page', 1);
-    setSearchParams(next);
-  };
-
-  const applyPrice = (e) => {
-    e.preventDefault();
-    const next = new URLSearchParams(searchParams);
-    if (localMin) next.set('minPrice', localMin);
-    else next.delete('minPrice');
-    if (localMax) next.set('maxPrice', localMax);
-    else next.delete('maxPrice');
-    next.set('page', 1);
-    setSearchParams(next);
-  };
-
-  const resetAll = () => {
-    setLocalMin('');
-    setLocalMax('');
-    setSearchParams({});
-  };
-
-  const headingTitle =
-    style !== 'All'
-      ? style
-      : newArrivals === 'true'
-      ? 'New Arrivals'
-      : category !== 'all'
-      ? categories.find((c) => c.slug === category)?.name || 'Collection'
-      : 'All Collection';
-
-  const FilterPanel = () => (
+function FilterPanel({
+  categories,
+  category,
+  color,
+  size,
+  style,
+  localMin,
+  localMax,
+  setLocalMin,
+  setLocalMax,
+  updateFilter,
+  applyPrice,
+  resetAll,
+}) {
+  return (
     <div className="space-y-6">
       <div className="flex items-center justify-between pb-4 border-b border-black/10">
         <h3 className="font-bold text-lg text-black">Filters</h3>
@@ -150,12 +66,12 @@ export default function ShopPage() {
       </div>
 
       <form onSubmit={applyPrice} className="space-y-3 pb-5 border-b border-black/10">
-        <h4 className="font-bold text-sm text-black">Price Range</h4>
+        <h4 className="font-bold text-sm text-black">Price Range (₹)</h4>
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
             min="0"
-            placeholder="Min $"
+            placeholder="Min ₹"
             value={localMin}
             onChange={(e) => setLocalMin(e.target.value)}
             className="px-3 py-2 rounded-xl bg-[#F0F0F0] text-xs font-semibold outline-none"
@@ -163,7 +79,7 @@ export default function ShopPage() {
           <input
             type="number"
             min="0"
-            placeholder="Max $"
+            placeholder="Max ₹"
             value={localMax}
             onChange={(e) => setLocalMax(e.target.value)}
             className="px-3 py-2 rounded-xl bg-[#F0F0F0] text-xs font-semibold outline-none"
@@ -249,12 +165,138 @@ export default function ShopPage() {
       </button>
     </div>
   );
+}
+
+export default function ShopPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loadedQuery, setLoadedQuery] = useState('');
+  const [pages, setPages] = useState(1);
+  const [totalProducts, setTotalProducts] = useState(0);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const keyword = searchParams.get('keyword') || '';
+  const category = searchParams.get('category') || 'all';
+  const style = searchParams.get('style') || 'All';
+  const color = searchParams.get('color') || 'All';
+  const size = searchParams.get('size') || 'All';
+  const sort = searchParams.get('sort') || 'newest';
+  const newArrivals = searchParams.get('newArrivals') || '';
+  const minPrice = searchParams.get('minPrice') || '';
+  const maxPrice = searchParams.get('maxPrice') || '';
+  const page = Number(searchParams.get('page')) || 1;
+
+  const [localMin, setLocalMin] = useState(minPrice);
+  const [localMax, setLocalMax] = useState(maxPrice);
+
+  const queryString = useMemo(() => {
+    const params = new URLSearchParams();
+    if (keyword) params.set('keyword', keyword);
+    if (category !== 'all') params.set('category', category);
+    if (style !== 'All') params.set('style', style);
+    if (color !== 'All') params.set('color', color);
+    if (size !== 'All') params.set('size', size);
+    if (newArrivals === 'true') params.set('newArrivals', 'true');
+    if (minPrice) params.set('minPrice', minPrice);
+    if (maxPrice) params.set('maxPrice', maxPrice);
+    if (sort) params.set('sort', sort);
+    params.set('page', page);
+    params.set('limit', 12);
+    return params.toString();
+  }, [keyword, category, style, color, size, newArrivals, minPrice, maxPrice, sort, page]);
+
+  useEffect(() => {
+    API.get('/api/categories')
+      .then(({ data }) => setCategories(data))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    API.get(`/api/products?${queryString}`)
+      .then(({ data }) => {
+        if (active) {
+          setProducts(data.products || []);
+          setPages(data.pages || 1);
+          setTotalProducts(data.totalProducts || 0);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setProducts([]);
+          setPages(1);
+          setTotalProducts(0);
+        }
+      })
+      .finally(() => {
+        if (active) setLoadedQuery(queryString);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [queryString]);
+
+  const loading = loadedQuery !== queryString;
+
+  const updateFilter = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value && value !== 'all' && value !== 'All') {
+      next.set(key, value);
+    } else {
+      next.delete(key);
+    }
+    next.set('page', 1);
+    setSearchParams(next);
+  };
+
+  const applyPrice = (e) => {
+    e.preventDefault();
+    const next = new URLSearchParams(searchParams);
+    if (localMin) next.set('minPrice', localMin);
+    else next.delete('minPrice');
+    if (localMax) next.set('maxPrice', localMax);
+    else next.delete('maxPrice');
+    next.set('page', 1);
+    setSearchParams(next);
+  };
+
+  const resetAll = () => {
+    setLocalMin('');
+    setLocalMax('');
+    setSearchParams({});
+  };
+
+  const headingTitle =
+    style !== 'All'
+      ? style
+      : newArrivals === 'true'
+      ? 'New Arrivals'
+      : category !== 'all'
+      ? categories.find((c) => c.slug === category)?.name || 'Collection'
+      : 'All Collection';
+
+  const filterProps = {
+    categories,
+    category,
+    color,
+    size,
+    style,
+    localMin,
+    localMax,
+    setLocalMin,
+    setLocalMax,
+    updateFilter,
+    applyPrice,
+    resetAll,
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <aside className="hidden lg:block lg:col-span-3 rounded-[20px] border border-black/10 p-6 h-fit bg-white">
-          <FilterPanel />
+          <FilterPanel {...filterProps} />
         </aside>
 
         <div className="lg:col-span-9 space-y-6">
@@ -320,7 +362,7 @@ export default function ShopPage() {
             </div>
           ) : (
             <ScrollStagger
-              key={`${category}-${style}-${color}-${size}-${sort}-${page}-${keyword}`}
+              key={queryString}
               className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"
             >
               {products.map((product) => (
@@ -381,7 +423,7 @@ export default function ShopPage() {
             >
               <X className="w-4 h-4" />
             </button>
-            <FilterPanel />
+            <FilterPanel {...filterProps} />
           </div>
         </div>
       )}

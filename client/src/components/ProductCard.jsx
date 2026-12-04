@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../utils/cn';
+import { formatINR } from '../utils/currency';
 
 const FALLBACK_IMAGE =
   'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&auto=format&fit=crop&q=85';
@@ -29,8 +30,12 @@ export default function ProductCard({ product }) {
     if (product.stock <= 0) return;
     const defaultColor = product.colors?.[0]?.name || '';
     const defaultSize = product.sizes?.[0] || '';
-    await addToCart(product, 1, defaultColor, defaultSize, true);
-    toast.success(`Added "${product.title}" to bag`);
+    try {
+      await addToCart(product, 1, defaultColor, defaultSize, true);
+      toast.success(`Added "${product.title}" to bag`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not add item to bag');
+    }
   };
 
   const handleWishlist = async (e) => {
@@ -40,8 +45,12 @@ export default function ProductCard({ product }) {
       toast.error('Please sign in to save items');
       return;
     }
-    const res = await toggleWishlist(product._id);
-    toast.success(res?.added ? 'Saved to wishlist' : 'Removed from wishlist');
+    try {
+      const res = await toggleWishlist(product._id);
+      toast.success(res?.added ? 'Saved to wishlist' : 'Removed from wishlist');
+    } catch {
+      toast.error('Could not update wishlist');
+    }
   };
 
   return (
@@ -87,7 +96,7 @@ export default function ProductCard({ product }) {
               className="w-full py-2.5 rounded-full bg-black/90 hover:bg-black text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Quick Add &bull; ${product.price}</span>
+              <span>Quick Add &bull; {formatINR(product.price)}</span>
             </button>
           </div>
         ) : (
@@ -125,11 +134,11 @@ export default function ProductCard({ product }) {
 
         <div className="flex items-center justify-between pt-0.5">
           <div className="flex items-center gap-2 tabular-nums">
-            <span className="text-lg font-extrabold text-black">${product.price}</span>
+            <span className="text-lg font-extrabold text-black">{formatINR(product.price)}</span>
             {product.compareAtPrice > product.price && (
               <>
                 <span className="text-sm font-bold text-black/40 line-through">
-                  ${product.compareAtPrice}
+                  {formatINR(product.compareAtPrice)}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#FF3333]/10 text-[#FF3333] text-[11px] font-bold">
                   -{discountPercent}%

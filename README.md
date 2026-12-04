@@ -11,7 +11,7 @@
 * **24-Item Curated Fashion Catalog:** 5 departments (`Outerwear & Coats`, `Knitwear & Tees`, `Trousers & Denim`, `Footwear`, `Bags & Accessories`) and 4 dress styles (`Casual`, `Formal`, `Streetwear`, `Athletic`), with multi-angle studio photos, color swatches, and size pills.
 * **Interactive Image Experience:** Hover dual-angle crossfade on product cards + click-to-zoom full-screen Lightbox gallery on product detail pages.
 * **Persistent MongoDB Cart, Drawer & Wishlist:** Slide-over Cart Drawer synced with MongoDB `/api/cart`, plus dedicated `/cart` and `/wishlist` pages.
-* **Promo Codes, Checkout & Order Lifecycle:** Zod-validated shipping form, promo codes (`VELOUR10`, `WELCOME15`), sandbox payment simulator, atomic stock decrement, 4-step tracking, and customer order cancellation restoring stock.
+* **Promo Codes, INR Checkout & Order Lifecycle:** Zod-validated Indian shipping form (6-digit PIN code + `+91` mobile), promo codes (`VELOUR10`, `WELCOME15`), complimentary express delivery above ₹2,999 (₹149 below), 12% GST invoice calculation, UPI/Razorpay Sandbox/COD payment modes, atomic stock decrement, 4-step tracking, and customer order cancellation restoring stock.
 * **Admin Control Suite (`/admin`):** Role-protected analytics dashboard, garment CRUD, order fulfillment updater, and category management.
 
 ---

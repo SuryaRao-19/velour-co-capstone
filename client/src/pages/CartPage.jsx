@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, Plus, Minus, ArrowRight, Tag, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../utils/currency';
 
 export default function CartPage() {
   const {
@@ -94,7 +95,7 @@ export default function CartPage() {
 
                   <div className="flex items-center justify-between pt-3">
                     <span className="text-xl font-extrabold text-black tabular-nums">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatINR(item.price * item.quantity)}
                     </span>
 
                     <div className="flex items-center gap-4 px-4 py-2 rounded-full bg-[#F0F0F0]">
@@ -126,29 +127,29 @@ export default function CartPage() {
             <div className="space-y-3 text-sm pb-4 border-b border-black/10">
               <div className="flex justify-between">
                 <span className="text-black/60">Subtotal</span>
-                <span className="font-bold tabular-nums">${itemsPrice.toFixed(2)}</span>
+                <span className="font-bold tabular-nums">{formatINR(itemsPrice)}</span>
               </div>
               {discountPrice > 0 && (
                 <div className="flex justify-between text-[#FF3333]">
                   <span>Discount ({promoCode})</span>
-                  <span className="font-bold tabular-nums">-${discountPrice.toFixed(2)}</span>
+                  <span className="font-bold tabular-nums">-{formatINR(discountPrice)}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span className="text-black/60">Delivery Fee</span>
                 <span className="font-bold tabular-nums">
-                  {shippingPrice === 0 ? 'Free' : `$${shippingPrice.toFixed(2)}`}
+                  {shippingPrice === 0 ? 'Free' : formatINR(shippingPrice)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-black/60">Estimated Tax (8%)</span>
-                <span className="font-bold tabular-nums">${taxPrice.toFixed(2)}</span>
+                <span className="text-black/60">GST (12%)</span>
+                <span className="font-bold tabular-nums">{formatINR(taxPrice)}</span>
               </div>
             </div>
 
             <div className="flex justify-between items-center text-lg">
               <span className="font-semibold text-black">Total</span>
-              <span className="text-2xl font-extrabold tabular-nums">${totalPrice.toFixed(2)}</span>
+              <span className="text-2xl font-extrabold tabular-nums">{formatINR(totalPrice)}</span>
             </div>
 
             <form onSubmit={handleApplyPromo} className="flex gap-2.5">

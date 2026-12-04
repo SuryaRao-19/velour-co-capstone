@@ -54,7 +54,7 @@ export default function Footer() {
                 VELOUR.CO
               </Link>
               <p className="text-xs sm:text-sm text-black/60 leading-relaxed max-w-xs">
-                We craft garments that bridge architectural tailoring and effortless everyday movement—designed in New York, milled in Italy and Japan.
+                We craft garments that bridge architectural tailoring and effortless everyday movement—designed in Mumbai & Bengaluru, milled from fine global fabrics.
               </p>
             </div>
 
@@ -91,7 +91,7 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-black/55">
             <p>VELOUR.CO &copy; 2026. All Rights Reserved.</p>
             <div className="flex items-center gap-2">
-              {['Visa', 'Mastercard', 'Apple Pay', 'UPI Sandbox'].map((badge) => (
+              {['UPI', 'RuPay', 'Visa', 'Mastercard', 'COD'].map((badge) => (
                 <span
                   key={badge}
                   className="px-2.5 py-1 rounded-md bg-white border border-black/10 text-[10px] font-bold text-black/75"

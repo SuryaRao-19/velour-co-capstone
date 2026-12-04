@@ -6,6 +6,7 @@ import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { shippingAddressSchema } from '../utils/validators';
+import { formatINR } from '../utils/currency';
 
 export default function CheckoutPage() {
   const { user } = useAuth();
@@ -31,8 +32,20 @@ export default function CheckoutPage() {
     phone: defaultAddr.phone || '',
   });
   const [errors, setErrors] = useState({});
-  const [paymentMethod, setPaymentMethod] = useState('Mock Card Payment');
+  const [paymentMethod, setPaymentMethod] = useState('UPI (GPay / PhonePe)');
   const [submitting, setSubmitting] = useState(false);
+
+  const selectSavedAddress = (saved) => {
+    setAddress({
+      fullName: saved.fullName || user?.name || '',
+      addressLine: saved.addressLine || saved.street || '',
+      city: saved.city || '',
+      state: saved.state || '',
+      postalCode: saved.postalCode || '',
+      phone: saved.phone || '',
+    });
+    setErrors({});
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -87,9 +100,25 @@ export default function CheckoutPage() {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
           <div className="rounded-[20px] border border-black/10 p-6 space-y-4">
-            <div className="flex items-center gap-2 font-bold text-lg">
-              <MapPin className="w-5 h-5" />
-              <span>Delivery Address</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-bold text-lg">
+                <MapPin className="w-5 h-5" />
+                <span>Delivery Address</span>
+              </div>
+              {user?.addresses?.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {user.addresses.map((saved, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => selectSavedAddress(saved)}
+                      className="px-3 py-1 rounded-full bg-[#F0F0F0] hover:bg-black hover:text-white text-[11px] font-bold transition-colors cursor-pointer"
+                    >
+                      Use: {saved.city || `Saved #${idx + 1}`}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -98,24 +127,27 @@ export default function CheckoutPage() {
                 <input
                   value={address.fullName}
                   onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
+                  placeholder="Aarav Sharma"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                 />
                 {errors.fullName && <p className="text-xs text-rose-600 mt-1">{errors.fullName}</p>}
               </div>
               <div>
-                <label className="block text-xs font-semibold text-black/65 mb-1">Phone</label>
+                <label className="block text-xs font-semibold text-black/65 mb-1">Mobile Number (+91)</label>
                 <input
                   value={address.phone}
                   onChange={(e) => setAddress({ ...address, phone: e.target.value })}
+                  placeholder="+91 98201 44510"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                 />
                 {errors.phone && <p className="text-xs text-rose-600 mt-1">{errors.phone}</p>}
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-black/65 mb-1">Street Address</label>
+                <label className="block text-xs font-semibold text-black/65 mb-1">Flat / House No., Street & Locality</label>
                 <input
                   value={address.addressLine}
                   onChange={(e) => setAddress({ ...address, addressLine: e.target.value })}
+                  placeholder="42 Pali Hill, Bandra West"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                 />
                 {errors.addressLine && <p className="text-xs text-rose-600 mt-1">{errors.addressLine}</p>}
@@ -125,6 +157,7 @@ export default function CheckoutPage() {
                 <input
                   value={address.city}
                   onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                  placeholder="Mumbai"
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                 />
                 {errors.city && <p className="text-xs text-rose-600 mt-1">{errors.city}</p>}
@@ -135,15 +168,18 @@ export default function CheckoutPage() {
                   <input
                     value={address.state}
                     onChange={(e) => setAddress({ ...address, state: e.target.value })}
+                    placeholder="Maharashtra"
                     className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                   />
                   {errors.state && <p className="text-xs text-rose-600 mt-1">{errors.state}</p>}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-black/65 mb-1">Postal Code</label>
+                  <label className="block text-xs font-semibold text-black/65 mb-1">PIN Code</label>
                   <input
                     value={address.postalCode}
+                    maxLength={6}
                     onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
+                    placeholder="400050"
                     className="w-full px-4 py-2.5 rounded-xl bg-[#F0F0F0] text-sm outline-none"
                   />
                   {errors.postalCode && <p className="text-xs text-rose-600 mt-1">{errors.postalCode}</p>}
@@ -164,7 +200,7 @@ export default function CheckoutPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {['Mock Card Payment', 'UPI / QR Sandbox', 'Cash on Delivery'].map((method) => (
+              {['UPI (GPay / PhonePe)', 'Card (Razorpay Sandbox)', 'Cash on Delivery (COD)'].map((method) => (
                 <button
                   key={method}
                   type="button"
@@ -199,7 +235,7 @@ export default function CheckoutPage() {
                     <p className="text-black/55">Qty: {it.quantity} · {it.selectedSize || 'Standard'}</p>
                   </div>
                 </div>
-                <span className="font-bold tabular-nums">${(it.price * it.quantity).toFixed(2)}</span>
+                <span className="font-bold tabular-nums">{formatINR(it.price * it.quantity)}</span>
               </div>
             ))}
           </div>
@@ -207,25 +243,25 @@ export default function CheckoutPage() {
           <div className="space-y-2 text-sm pt-4 border-t border-black/10">
             <div className="flex justify-between">
               <span className="text-black/60">Subtotal</span>
-              <span className="font-bold tabular-nums">${itemsPrice.toFixed(2)}</span>
+              <span className="font-bold tabular-nums">{formatINR(itemsPrice)}</span>
             </div>
             {discountPrice > 0 && (
               <div className="flex justify-between text-[#FF3333]">
                 <span>Promo ({promoCode})</span>
-                <span className="font-bold tabular-nums">-${discountPrice.toFixed(2)}</span>
+                <span className="font-bold tabular-nums">-{formatINR(discountPrice)}</span>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-black/60">Shipping</span>
-              <span className="font-bold">{shippingPrice === 0 ? 'Free' : `$${shippingPrice.toFixed(2)}`}</span>
+              <span className="text-black/60">Delivery</span>
+              <span className="font-bold">{shippingPrice === 0 ? 'Free' : formatINR(shippingPrice)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-black/60">Tax (8%)</span>
-              <span className="font-bold tabular-nums">${taxPrice.toFixed(2)}</span>
+              <span className="text-black/60">GST (12%)</span>
+              <span className="font-bold tabular-nums">{formatINR(taxPrice)}</span>
             </div>
             <div className="flex justify-between text-lg pt-3 border-t border-black/10">
               <span className="font-bold">Total</span>
-              <span className="font-extrabold tabular-nums">${totalPrice.toFixed(2)}</span>
+              <span className="font-extrabold tabular-nums">{formatINR(totalPrice)}</span>
             </div>
           </div>
 

@@ -9,7 +9,9 @@ export default function AdminCategories() {
   const [description, setDescription] = useState('');
 
   const loadCats = () => {
-    API.get('/api/categories').then(({ data }) => setCategories(data));
+    API.get('/api/categories')
+      .then(({ data }) => setCategories(data))
+      .catch(() => toast.error('Could not load categories'));
   };
 
   useEffect(() => {
@@ -18,17 +20,25 @@ export default function AdminCategories() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
-    await API.post('/api/categories', { name, description });
-    toast.success('Category created');
-    setName('');
-    setDescription('');
-    loadCats();
+    try {
+      await API.post('/api/categories', { name, description });
+      toast.success('Category created');
+      setName('');
+      setDescription('');
+      loadCats();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not create category');
+    }
   };
 
   const handleDelete = async (id) => {
-    await API.delete(`/api/categories/${id}`);
-    toast.success('Category deleted');
-    loadCats();
+    try {
+      await API.delete(`/api/categories/${id}`);
+      toast.success('Category deleted');
+      loadCats();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not delete category');
+    }
   };
 
   return (

@@ -34,13 +34,13 @@ const createDocx = async () => {
           bullet('Testing', '9 automated integration tests using Supertest and MongoMemoryServer (100% pass rate).'),
 
           heading('3. Key Features & Architecture'),
-          bullet('Filterable Fashion Catalogue', 'Sidebar filter engine supporting category, dressStyle, color swatch, size, price range, keyword search, sorting, and pagination.'),
-          bullet('Slide-Over Cart Drawer & DB Sync', 'Logged-in shopper carts persist in MongoDB Cart collection with live free-shipping meter and promo codes (VELOUR10, WELCOME15).'),
-          bullet('Verified Reviews & Order Lifecycle', 'Server-recomputed order totals, atomic stock decrement, verified-buyer review badges, and customer order cancellation with stock restoration.'),
+          bullet('Filterable Fashion Catalogue', 'Sidebar filter engine supporting category, dressStyle, color swatch, size, INR (₹) price range, keyword search, sorting, and pagination.'),
+          bullet('Slide-Over Cart Drawer & DB Sync', 'Logged-in shopper carts persist in MongoDB Cart collection with live complimentary-shipping meter (free above ₹2,999), 12% GST summary, and promo codes (VELOUR10, WELCOME15).'),
+          bullet('Verified Reviews & Order Lifecycle', 'Server-recomputed order totals in INR via pricing.js helper, UPI/Card/COD checkout modes, atomic stock decrement, verified-buyer review badges, and customer order cancellation with stock restoration.'),
 
           heading('4. Difficulties Faced & Solutions'),
           bullet('Multi-Facet Apparel Filtering', 'Built flexible Mongoose query composition for dressStyle, colors.name, sizes, price bounds, and keyword regex without index collisions.'),
-          bullet('Preventing Client Price Tampering', 'Server-side checkout recalculates line totals, promo discounts, shipping, and tax directly from MongoDB Product records.'),
+          bullet('Preventing Client Price Tampering', 'Server-side checkout recalculates line totals, promo discounts, Indian delivery fee (free >= ₹2,999, else ₹149), and 12% GST directly from MongoDB Product records.'),
 
           heading('5. Demo Credentials (Password: demo1234)'),
           new Table({

@@ -19,6 +19,7 @@ import API from '../services/api';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { formatINR } from '../utils/currency';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
@@ -52,6 +53,7 @@ export default function ProductDetailPage() {
       setActiveImage(0);
       setSelectedColor(data.colors?.[0]?.name || '');
       setSelectedSize(data.sizes?.[0] || '');
+      setQuantity(data.stock > 0 ? 1 : 0);
     } catch {
       setProduct(null);
     } finally {
@@ -79,9 +81,13 @@ export default function ProductDetailPage() {
   }, [lightboxOpen, images.length]);
 
   const handleAddToCart = async () => {
-    if (product.stock <= 0) return;
-    await addToCart(product, quantity, selectedColor, selectedSize, true);
-    toast.success(`Added ${quantity} × ${product.title} to bag`);
+    if (product.stock <= 0 || quantity < 1) return;
+    try {
+      await addToCart(product, quantity, selectedColor, selectedSize, true);
+      toast.success(`Added ${quantity} × ${product.title} to bag`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not add item to bag');
+    }
   };
 
   const handleReviewSubmit = async (e) => {
@@ -231,16 +237,21 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="flex items-center gap-3 tabular-nums">
-              <span className="text-3xl font-extrabold text-black">${product.price}</span>
+              <span className="text-3xl font-extrabold text-black">{formatINR(product.price)}</span>
               {discountPct > 0 && (
                 <>
                   <span className="text-xl font-bold text-black/35 line-through">
-                    ${product.compareAtPrice}
+                    {formatINR(product.compareAtPrice)}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#FF3333]/10 text-[#FF3333] text-xs font-bold">
                     -{discountPct}%
                   </span>
                 </>
+              )}
+              {product.stock > 0 && product.stock <= 5 && (
+                <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                  Only {product.stock} left
+                </span>
               )}
             </div>
 
@@ -331,8 +342,12 @@ export default function ProductDetailPage() {
                 type="button"
                 onClick={async () => {
                   if (!user) return toast.error('Sign in to save to wishlist');
-                  const res = await toggleWishlist(product._id);
-                  toast.success(res?.added ? 'Saved to wishlist' : 'Removed from wishlist');
+                  try {
+                    const res = await toggleWishlist(product._id);
+                    toast.success(res?.added ? 'Saved to wishlist' : 'Removed from wishlist');
+                  } catch {
+                    toast.error('Could not update wishlist');
+                  }
                 }}
                 className="p-4 rounded-full border border-black/15 hover:border-black cursor-pointer"
                 aria-label="Wishlist"
@@ -375,7 +390,7 @@ export default function ProductDetailPage() {
           {activeTab === 'shipping' && (
             <div className="p-8 rounded-3xl bg-[#F7F6F5] border border-black/10 space-y-2 text-sm text-black/75">
               <p className="font-bold text-black text-base">Fit, Returns & Dispatch</p>
-              <p>Complimentary express shipping on orders over $150. Returns accepted within 30 days unworn with tags attached.</p>
+              <p>Complimentary express shipping across India on orders over ₹2,999. Prices exclude 12% GST calculated at checkout. Easy 15-day exchanges and returns unworn with tags attached.</p>
             </div>
           )}
 

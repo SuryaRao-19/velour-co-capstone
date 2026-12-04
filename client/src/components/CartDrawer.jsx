@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatINR, FREE_SHIPPING_THRESHOLD } from '../utils/currency';
 
 export default function CartDrawer() {
   const {
@@ -17,8 +18,8 @@ export default function CartDrawer() {
   } = useCart();
   const navigate = useNavigate();
 
-  const freeShippingRemaining = Math.max(0, 150 - itemsPrice);
-  const progressPct = Math.min(100, (itemsPrice / 150) * 100);
+  const freeShippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - itemsPrice);
+  const progressPct = Math.min(100, (itemsPrice / FREE_SHIPPING_THRESHOLD) * 100);
 
   return (
     <AnimatePresence>
@@ -60,8 +61,8 @@ export default function CartDrawer() {
             <div className="px-6 py-3 bg-[#F7F6F5] border-b border-black/5 space-y-2">
               <p className="text-xs font-medium text-black/80">
                 {freeShippingRemaining === 0
-                  ? 'You unlocked complimentary express shipping.'
-                  : `Add $${freeShippingRemaining.toFixed(2)} more for complimentary express shipping.`}
+                  ? 'You unlocked complimentary express delivery across India.'
+                  : `Add ${formatINR(freeShippingRemaining)} more for complimentary express delivery.`}
               </p>
               <div className="h-1.5 rounded-full bg-black/10 overflow-hidden">
                 <div
@@ -128,7 +129,7 @@ export default function CartDrawer() {
 
                       <div className="flex items-center justify-between pt-2">
                         <span className="text-sm font-bold tabular-nums">
-                          ${(item.price * item.quantity).toFixed(2)}
+                          {formatINR(item.price * item.quantity)}
                         </span>
                         <div className="flex items-center gap-3 bg-[#F0F0F0] rounded-full px-3 py-1">
                           <button
@@ -158,11 +159,11 @@ export default function CartDrawer() {
               <div className="p-6 border-t border-black/10 space-y-3 bg-white">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-black/60">Subtotal</span>
-                  <span className="font-bold tabular-nums">${itemsPrice.toFixed(2)}</span>
+                  <span className="font-bold tabular-nums">{formatINR(itemsPrice)}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-black/60">
                   <span>Estimated Shipping</span>
-                  <span>{shippingPrice === 0 ? 'Complimentary' : `$${shippingPrice.toFixed(2)}`}</span>
+                  <span>{shippingPrice === 0 ? 'Complimentary' : formatINR(shippingPrice)}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 pt-2">
                   <button

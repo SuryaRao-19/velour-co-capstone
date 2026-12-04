@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -24,6 +24,25 @@ export default function Navbar() {
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const handleOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [dropdownOpen]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -38,11 +57,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10">
       <div className="bg-black text-white text-[11px] sm:text-xs py-2 px-4 text-center">
-        Sign up and get 15% off your first order.{' '}
+        Sign up & enjoy 15% off (Code: WELCOME15) &middot; Free express delivery across India above ₹2,999.{' '}
         <Link to="/register" className="underline font-semibold ml-1">
           Sign Up Now
-        </Link>{' '}
-        <span className="hidden sm:inline text-white/60 ml-2">&bull; Code: WELCOME15</span>
+        </Link>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
@@ -116,7 +134,7 @@ export default function Navbar() {
           </button>
 
           {user ? (
-            <div className="relative">
+            <div ref={dropdownRef} className="relative">
               <button
                 type="button"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -135,7 +153,6 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
-                    onMouseLeave={() => setDropdownOpen(false)}
                     className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-black/10 shadow-xl py-2 z-50 overflow-hidden"
                   >
                     <div className="px-4 py-2 border-b border-black/10 bg-[#F7F6F5]">

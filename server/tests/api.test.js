@@ -32,8 +32,8 @@ const run = async () => {
 
   test('Registers customer, blocks role escalation, and rejects duplicate email', async () => {
     const r1 = await request(app).post('/api/auth/register').send({
-      name: 'Alex Shopper',
-      email: 'alex@velour.co',
+      name: 'Riya Kapoor',
+      email: 'riya@velour.co',
       password: 'password123',
       role: 'admin',
     });
@@ -42,8 +42,8 @@ const run = async () => {
     customerToken = r1.body.token;
 
     const dup = await request(app).post('/api/auth/register').send({
-      name: 'Alex Dup',
-      email: 'alex@velour.co',
+      name: 'Riya Duplicate',
+      email: 'riya@velour.co',
       password: 'password123',
     });
     assert.equal(dup.status, 409);
@@ -51,27 +51,27 @@ const run = async () => {
 
   test('Supports forgot and reset password recovery flow', async () => {
     const forgot = await request(app).post('/api/auth/forgot-password').send({
-      email: 'alex@velour.co',
+      email: 'riya@velour.co',
     });
     assert.equal(forgot.status, 200);
     assert.ok(forgot.body.demoResetCode);
 
     const reset = await request(app).post('/api/auth/reset-password').send({
-      email: 'alex@velour.co',
+      email: 'riya@velour.co',
       code: forgot.body.demoResetCode,
       newPassword: 'newpassword123',
     });
     assert.equal(reset.status, 200);
 
     const login = await request(app).post('/api/auth/login').send({
-      email: 'alex@velour.co',
+      email: 'riya@velour.co',
       password: 'newpassword123',
     });
     assert.equal(login.status, 200);
     customerToken = login.body.token;
   });
 
-  test('Enforces Admin RBAC on category and product creation with dressStyle filter', async () => {
+  test('Enforces Admin RBAC on category & product creation and handles unknown categories safely', async () => {
     await User.create({
       name: 'Admin User',
       email: 'admin@velour.co',
@@ -103,7 +103,7 @@ const run = async () => {
       .send({
         title: 'Atelier Wool Coat',
         description: 'Italian wool overcoat',
-        price: 300,
+        price: 10000,
         category: categoryId,
         dressStyle: 'Formal',
         colors: [{ name: 'Black', hex: '#111111' }],
@@ -116,6 +116,10 @@ const run = async () => {
     const byStyle = await request(app).get('/api/products?style=Formal&size=Medium');
     assert.equal(byStyle.status, 200);
     assert.equal(byStyle.body.totalProducts, 1);
+
+    const unknownCat = await request(app).get('/api/products?category=nonexistent-slug');
+    assert.equal(unknownCat.status, 200);
+    assert.equal(unknownCat.body.totalProducts, 0);
   });
 
   test('Persists Cart items with color & size in MongoDB and enforces stock limits', async () => {
@@ -154,25 +158,37 @@ const run = async () => {
     assert.equal(list.body.wishlist.length, 1);
   });
 
-  test('Places order with VELOUR10 promo code, decrements stock, and clears DB cart', async () => {
+  test('Places order with VELOUR10, applies 12% GST & free shipping >= Rs.2999, decrements stock, and clears DB cart', async () => {
     const orderRes = await request(app)
       .post('/api/orders')
       .set('Authorization', `Bearer ${customerToken}`)
       .send({
-        orderItems: [{ product: productId, title: 'Atelier Wool Coat', quantity: 2, selectedColor: 'Black', selectedSize: 'Medium' }],
+        orderItems: [
+          {
+            product: productId,
+            title: 'Atelier Wool Coat',
+            quantity: 2,
+            selectedColor: 'Black',
+            selectedSize: 'Medium',
+          },
+        ],
         shippingAddress: {
-          fullName: 'Alex Shopper',
-          addressLine: '100 Mercer St',
-          city: 'New York',
-          state: 'NY',
-          postalCode: '10012',
-          phone: '2125550199',
+          fullName: 'Riya Kapoor',
+          addressLine: '42 Pali Hill, Bandra West',
+          city: 'Mumbai',
+          state: 'Maharashtra',
+          postalCode: '400050',
+          phone: '9820144510',
         },
+        paymentMethod: 'UPI (GPay / PhonePe)',
         promoCode: 'VELOUR10',
       });
     assert.equal(orderRes.status, 201);
-    assert.equal(orderRes.body.itemsPrice, 600);
-    assert.equal(orderRes.body.discountPrice, 60);
+    assert.equal(orderRes.body.itemsPrice, 20000);
+    assert.equal(orderRes.body.discountPrice, 2000);
+    assert.equal(orderRes.body.shippingPrice, 0);
+    assert.equal(orderRes.body.taxPrice, 2160);
+    assert.equal(orderRes.body.totalPrice, 20160);
     orderId = orderRes.body._id;
 
     const prodAfter = await request(app).get(`/api/products/${productId}`);
@@ -220,7 +236,7 @@ const run = async () => {
     }
   }
 
-  console.log(`\nAll ${passed}/${tests.length} VELOUR.CO API tests passed.`);
+  console.log(`\n${passed}/${tests.length} VELOUR.CO API tests passed.`);
   await mongoose.disconnect();
   await mongod.stop();
 };

@@ -7,12 +7,12 @@ import ProductCard from '../components/ProductCard';
 import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../components/ScrollReveal';
 
 const BRAND_MARQUEE = [
-  'VELOUR ATELIER',
-  'MILANO STUDIO',
+  'MUMBAI ATELIER',
+  'BENGALURU STUDIO',
+  'MILANO TAILORING',
   'TOKYO SELVEDGE',
-  'PARIS TAILORING',
-  'LONDON KNITWEAR',
-  'NEW YORK CARRY',
+  'NEW DELHI FLAGSHIP',
+  'PARIS KNITWEAR',
 ];
 
 const DRESS_STYLES = [
@@ -40,19 +40,19 @@ const DRESS_STYLES = [
 
 const TESTIMONIALS = [
   {
-    name: 'Sarah M.',
+    name: 'Ananya M. — Mumbai',
     quote:
       'I am blown away by the quality and tailoring of the pieces from VELOUR.CO. From heavyweight organic tees to wool coats, every garment exceeds expectations.',
   },
   {
-    name: 'Alex K.',
+    name: 'Rohan K. — Bengaluru',
     quote:
       'Finding minimalist clothes with clean proportions used to be a challenge until I discovered VELOUR.CO. The fit guide and fabric weights are spot on.',
   },
   {
-    name: 'James L.',
+    name: 'Vikram L. — New Delhi',
     quote:
-      'As someone who lives in tailored trousers and cropped outerwear, the curation here feels effortless. Fast dispatch and zero packaging waste.',
+      'As someone who lives in tailored trousers and cropped outerwear, the curation here feels effortless. Fast Pan-India dispatch and zero packaging waste.',
   },
 ];
 

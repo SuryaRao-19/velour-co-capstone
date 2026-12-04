@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { DollarSign, ShoppingBag, Package, Users, AlertTriangle } from 'lucide-react';
+import { IndianRupee, ShoppingBag, Package, Users, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import API from '../../services/api';
+import { formatINR } from '../../utils/currency';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -20,9 +21,13 @@ export default function AdminDashboard() {
   }, []);
 
   const handleStatus = async (orderId, status) => {
-    await API.patch(`/api/orders/${orderId}/status`, { status });
-    toast.success(`Updated to ${status}`);
-    loadStats();
+    try {
+      await API.patch(`/api/orders/${orderId}/status`, { status });
+      toast.success(`Updated to ${status}`);
+      loadStats();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not update status');
+    }
   };
 
   if (loading || !stats) {
@@ -30,7 +35,7 @@ export default function AdminDashboard() {
   }
 
   const cards = [
-    { label: 'Net Revenue', value: `$${stats.totalRevenue.toFixed(2)}`, icon: DollarSign },
+    { label: 'Net Revenue', value: formatINR(stats.totalRevenue), icon: IndianRupee },
     { label: 'Total Orders', value: stats.totalOrders, icon: ShoppingBag },
     { label: 'Catalog SKUs', value: stats.totalProducts, icon: Package },
     { label: 'Customers', value: stats.totalCustomers, icon: Users },
@@ -83,7 +88,7 @@ export default function AdminDashboard() {
                 <tr key={o._id}>
                   <td className="py-3 px-4 font-mono font-bold">{o.orderRef || o._id.slice(-8)}</td>
                   <td className="py-3 px-4 font-semibold">{o.customer?.name}</td>
-                  <td className="py-3 px-4 font-bold tabular-nums">${o.totalPrice.toFixed(2)}</td>
+                  <td className="py-3 px-4 font-bold tabular-nums">{formatINR(o.totalPrice)}</td>
                   <td className="py-3 px-4">
                     <select
                       value={o.orderStatus}

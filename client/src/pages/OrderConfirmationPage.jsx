@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import API from '../services/api';
+import { formatINR } from '../utils/currency';
 
 export default function OrderConfirmationPage() {
   const { id } = useParams();
@@ -29,8 +30,8 @@ export default function OrderConfirmationPage() {
             <span className="font-bold text-black">{order.paymentMethod}</span>
           </div>
           <div className="flex justify-between text-sm font-bold pt-2 border-t border-black/10">
-            <span>Total Paid</span>
-            <span className="tabular-nums">${order.totalPrice.toFixed(2)}</span>
+            <span>{order.isPaid ? 'Total Paid' : 'Amount Payable on Delivery'}</span>
+            <span className="tabular-nums">{formatINR(order.totalPrice)}</span>
           </div>
         </div>
       )}

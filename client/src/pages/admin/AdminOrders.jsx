@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import API from '../../services/api';
+import { formatINR } from '../../utils/currency';
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
 
   const loadOrders = () => {
-    API.get('/api/orders').then(({ data }) => setOrders(data));
+    API.get('/api/orders')
+      .then(({ data }) => setOrders(data))
+      .catch(() => toast.error('Could not load orders'));
   };
 
   useEffect(() => {
@@ -14,9 +17,13 @@ export default function AdminOrders() {
   }, []);
 
   const updateStatus = async (id, status) => {
-    await API.patch(`/api/orders/${id}/status`, { status });
-    toast.success(`Order marked ${status}`);
-    loadOrders();
+    try {
+      await API.patch(`/api/orders/${id}/status`, { status });
+      toast.success(`Order marked ${status}`);
+      loadOrders();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not update order status');
+    }
   };
 
   return (
@@ -37,7 +44,7 @@ export default function AdminOrders() {
               <tr key={o._id}>
                 <td className="py-3 px-4 font-mono font-bold">{o.orderRef || o._id.slice(-8)}</td>
                 <td className="py-3 px-4">{o.customer?.name} ({o.customer?.email})</td>
-                <td className="py-3 px-4 font-bold tabular-nums">${o.totalPrice.toFixed(2)}</td>
+                <td className="py-3 px-4 font-bold tabular-nums">{formatINR(o.totalPrice)}</td>
                 <td className="py-3 px-4">
                   <select
                     value={o.orderStatus}

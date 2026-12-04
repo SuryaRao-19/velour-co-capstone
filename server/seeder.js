@@ -7,6 +7,7 @@ const Order = require('./models/Order');
 const Cart = require('./models/Cart');
 const Review = require('./models/Review');
 const { seedCategories, seedProducts } = require('./data/seedData');
+const { calculateOrderTotals } = require('./utils/pricing');
 
 const importData = async () => {
   await connectDB();
@@ -28,29 +29,29 @@ const importData = async () => {
     addresses: [
       {
         fullName: 'VELOUR.CO Studio HQ',
-        street: '140 Mercer Street, Floor 3',
-        city: 'New York',
-        state: 'NY',
-        postalCode: '10012',
-        phone: '+1 212-555-0188',
+        street: '14th Main, 100 Feet Road, Indiranagar',
+        city: 'Bengaluru',
+        state: 'Karnataka',
+        postalCode: '560038',
+        phone: '+91 98450 22190',
         isDefault: true,
       },
     ],
   });
 
   const customerUser = await User.create({
-    name: 'Sarah Miller',
+    name: 'Aarav Sharma',
     email: 'customer@velour.co',
     password: 'demo1234',
     role: 'customer',
     addresses: [
       {
-        fullName: 'Sarah Miller',
-        street: '280 Lafayette Street, Apt 5C',
-        city: 'New York',
-        state: 'NY',
-        postalCode: '10012',
-        phone: '+1 212-555-0142',
+        fullName: 'Aarav Sharma',
+        street: '42 Pali Hill, Bandra West',
+        city: 'Mumbai',
+        state: 'Maharashtra',
+        postalCode: '400050',
+        phone: '+91 98201 44510',
         isDefault: true,
       },
     ],
@@ -95,6 +96,9 @@ const importData = async () => {
     ],
   });
 
+  const sampleItemsPrice = createdProducts[1].price + createdProducts[2].price;
+  const sampleTotals = calculateOrderTotals(sampleItemsPrice, 'VELOUR10');
+
   await Order.create({
     orderRef: 'VLR-2026-8410',
     customer: customerUser._id,
@@ -126,18 +130,18 @@ const importData = async () => {
       postalCode: customerUser.addresses[0].postalCode,
       phone: customerUser.addresses[0].phone,
     },
-    paymentMethod: 'Mock Card Payment',
+    paymentMethod: 'UPI (GPay / PhonePe)',
     paymentResult: {
-      id: 'VLR_TXN_904821',
+      id: 'VLR_UPI_904821',
       status: 'Success',
       updateTime: new Date().toISOString(),
     },
-    promoCode: 'VELOUR10',
-    discountPrice: 82.5,
-    itemsPrice: 825.0,
-    taxPrice: 59.4,
-    shippingPrice: 0.0,
-    totalPrice: 801.9,
+    promoCode: sampleTotals.promoCode,
+    discountPrice: sampleTotals.discountPrice,
+    itemsPrice: sampleItemsPrice,
+    taxPrice: sampleTotals.taxPrice,
+    shippingPrice: sampleTotals.shippingPrice,
+    totalPrice: sampleTotals.totalPrice,
     isPaid: true,
     paidAt: new Date(Date.now() - 86400000 * 2),
     orderStatus: 'Shipped',
@@ -150,16 +154,16 @@ const importData = async () => {
       name: customerUser.name,
       rating: 5,
       comment:
-        'I am blown away by the weight and drape of this tee. The 320gsm collar sits cleanly after multiple washes.',
+        'Heavyweight 320gsm cotton feels breathable even in Mumbai humidity and the ribbed collar holds its shape.',
       verifiedPurchase: true,
     },
     {
       user: adminUser._id,
       product: createdProducts[1]._id,
-      name: 'Marcus Sterling',
+      name: 'Rohan Malhotra',
       rating: 5,
       comment:
-        'Architectural shoulder line and lush wool-cashmere handfeel. Easily rivals luxury houses at triple the price.',
+        'Architectural shoulder line and lush wool-cashmere handfeel. Easily rivals international luxury labels.',
       verifiedPurchase: true,
     },
     {
@@ -168,12 +172,12 @@ const importData = async () => {
       name: customerUser.name,
       rating: 5,
       comment:
-        'Full-grain lambskin breaks in immediately and the cropped proportions pair cleanly with pleated trousers.',
+        'Full-grain lambskin breaks in cleanly and the cropped silhouette sits effortlessly over pleated trousers.',
       verifiedPurchase: true,
     },
   ]);
 
-  console.log(`VELOUR.CO seeded ${createdCategories.length} categories & ${createdProducts.length} products.`);
+  console.log(`VELOUR.CO seeded ${createdCategories.length} categories & ${createdProducts.length} products (INR).`);
   process.exit(0);
 };
 

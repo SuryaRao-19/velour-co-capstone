@@ -37,8 +37,8 @@ const seedProducts = [
     description:
       'Cut from 320gsm combed Peruvian organic cotton with dropped shoulders, dense ribbed collar, and enzyme-washed matte handfeel.',
     details: '100% Organic Cotton (320 GSM) · Pre-shrunk · Made in Portugal · Relaxed Boxy Fit',
-    price: 68,
-    compareAtPrice: 85,
+    price: 2199,
+    compareAtPrice: 2699,
     categorySlug: 'tops',
     dressStyle: 'Casual',
     colors: [
@@ -63,8 +63,8 @@ const seedProducts = [
     description:
       'Structured architectural silhouette crafted from virgin Italian wool-cashmere blend with horn buttons and cupro satin lining.',
     details: '85% Virgin Wool, 15% Cashmere · Full Bemberg Cupro Lining · Dry Clean Only',
-    price: 380,
-    compareAtPrice: 460,
+    price: 14999,
+    compareAtPrice: 17999,
     categorySlug: 'outerwear',
     dressStyle: 'Formal',
     colors: [
@@ -88,8 +88,8 @@ const seedProducts = [
     description:
       'Supple full-grain lambskin finished with brushed gunmetal two-way Riri zippers, gusseted cuffs, and clean minimalist collar.',
     details: '100% Full-Grain Lambskin · Riri Hardware · Cropped Boxy Silhouette',
-    price: 445,
-    compareAtPrice: 520,
+    price: 18499,
+    compareAtPrice: 21999,
     categorySlug: 'outerwear',
     dressStyle: 'Streetwear',
     colors: [
@@ -112,8 +112,8 @@ const seedProducts = [
     description:
       '14oz Japanese shuttle-loom selvedge denim rinsed for soft drape, featuring copper rivets and tonal chain-stitch hems.',
     details: '100% Japanese Cotton (14 oz) · Straight Relaxed Leg · Button Fly',
-    price: 165,
-    compareAtPrice: 195,
+    price: 5499,
+    compareAtPrice: 6499,
     categorySlug: 'bottoms',
     dressStyle: 'Casual',
     colors: [
@@ -136,8 +136,8 @@ const seedProducts = [
     description:
       'Crisp long-staple Egyptian cotton poplin cut with a relaxed boxy drape, mother-of-pearl buttons, and curved hem.',
     details: '100% Long-Staple Cotton · Mother-of-Pearl Buttons · Relaxed Tailoring',
-    price: 138,
-    compareAtPrice: 165,
+    price: 4299,
+    compareAtPrice: 4999,
     categorySlug: 'tops',
     dressStyle: 'Formal',
     colors: [
@@ -160,8 +160,8 @@ const seedProducts = [
     description:
       'Hand-stitched calfskin uppers mounted on a Margom natural rubber cup sole with calf-lined Ortholite footbed.',
     details: 'Italian Nappa Calfskin · Margom Cup Sole · Waxed Cotton Laces',
-    price: 225,
-    compareAtPrice: 265,
+    price: 7499,
+    compareAtPrice: 8999,
     categorySlug: 'footwear',
     dressStyle: 'Casual',
     colors: [
@@ -184,8 +184,8 @@ const seedProducts = [
     description:
       '480gsm loopback French terry with double-lined structured hood, zero-drawstring clean neckline, and side seam pockets.',
     details: '100% Cotton French Terry (480 GSM) · Oversized Fit · Garment Dyed',
-    price: 145,
-    compareAtPrice: 175,
+    price: 4699,
+    compareAtPrice: 5599,
     categorySlug: 'tops',
     dressStyle: 'Streetwear',
     colors: [
@@ -209,8 +209,8 @@ const seedProducts = [
     description:
       'High-twist breathable tropical wool trousers with deep front pleats, side-tab waist adjusters, and clean tapered drape.',
     details: '100% Virgin Tropical Wool · Side Waist Adjusters · Horn Closures',
-    price: 210,
-    compareAtPrice: 245,
+    price: 6999,
+    compareAtPrice: 8499,
     categorySlug: 'bottoms',
     dressStyle: 'Formal',
     colors: [
@@ -234,7 +234,7 @@ const seedProducts = [
     description:
       'Extra-fine 19.5-micron Australian merino wool spun in a dense 7-gauge rib for effortless layering under tailored outerwear.',
     details: '100% Extra-Fine Merino Wool · 7-Gauge Rib Knit · Hand Wash Cold',
-    price: 168,
+    price: 5299,
     compareAtPrice: 0,
     categorySlug: 'tops',
     dressStyle: 'Formal',
@@ -258,8 +258,8 @@ const seedProducts = [
     description:
       'Three-layer seam-sealed Japanese ripstop membrane offering storm-proof breathability, matte finish, and articulated sleeves.',
     details: '3-Layer Waterproof Membrane · YKK AquaGuard Zips · Adjustable Hood',
-    price: 310,
-    compareAtPrice: 365,
+    price: 11499,
+    compareAtPrice: 13499,
     categorySlug: 'outerwear',
     dressStyle: 'Streetwear',
     colors: [
@@ -282,8 +282,8 @@ const seedProducts = [
     description:
       'Four-way stretch Japanese ponte knit with bonded pockets, raglan shoulder mobility, and moisture-wicking micro-mesh.',
     details: '78% Recycled Nylon, 22% Elastane · Raglan Sleeves · Zip Pockets',
-    price: 155,
-    compareAtPrice: 185,
+    price: 4999,
+    compareAtPrice: 5999,
     categorySlug: 'outerwear',
     dressStyle: 'Athletic',
     colors: [
@@ -306,8 +306,8 @@ const seedProducts = [
     description:
       'Articulated knee darts, concealed snap bellow pockets, and integrated webbing belt in lightweight cotton-nylon ripstop.',
     details: '68% Cotton, 32% Ripstop Nylon · Articulated Fit · Drawcord Hem',
-    price: 172,
-    compareAtPrice: 205,
+    price: 5899,
+    compareAtPrice: 6999,
     categorySlug: 'bottoms',
     dressStyle: 'Streetwear',
     colors: [
@@ -330,8 +330,8 @@ const seedProducts = [
     description:
       'Clean tapered training silhouette in breathable double-knit interlock with concealed phone sleeve and reflective heel piping.',
     details: 'Recycled Double-Knit Interlock · Concealed Zip Pocket · Tapered Fit',
-    price: 112,
-    compareAtPrice: 135,
+    price: 3499,
+    compareAtPrice: 4299,
     categorySlug: 'bottoms',
     dressStyle: 'Athletic',
     colors: [
@@ -354,8 +354,8 @@ const seedProducts = [
     description:
       'Water-repellent Tuscan calf suede paneled over breathable technical mesh with Vibram traction outsole.',
     details: 'Tuscan Calf Suede · Vibram Outsole · Dual-Density EVA Midsole',
-    price: 245,
-    compareAtPrice: 280,
+    price: 8499,
+    compareAtPrice: 9999,
     categorySlug: 'footwear',
     dressStyle: 'Streetwear',
     colors: [
@@ -378,7 +378,7 @@ const seedProducts = [
     description:
       'Hand-lasted box calf leather loafer built with Goodyear welt construction and stacked leather heel.',
     details: 'Full-Grain Box Calf · Goodyear Welted · Hand-Burnished Toe',
-    price: 325,
+    price: 11999,
     compareAtPrice: 0,
     categorySlug: 'footwear',
     dressStyle: 'Formal',
@@ -402,8 +402,8 @@ const seedProducts = [
     description:
       'Engineered engineered-knit upper with responsive nitrogen-infused foam and carbon-fiber propulsion shank.',
     details: 'Seamless Knit Upper · Responsive Foam · 8mm Heel-to-Toe Drop',
-    price: 188,
-    compareAtPrice: 220,
+    price: 6499,
+    compareAtPrice: 7499,
     categorySlug: 'footwear',
     dressStyle: 'Athletic',
     colors: [
@@ -426,8 +426,8 @@ const seedProducts = [
     description:
       'Structured vegetable-tanned saddle leather messenger with suede interior divider and matte black magnetic clasp.',
     details: 'Vegetable-Tanned Calfskin · Fits Tablet & Essentials · Adjustable Strap',
-    price: 265,
-    compareAtPrice: 310,
+    price: 9499,
+    compareAtPrice: 10999,
     categorySlug: 'accessories',
     dressStyle: 'Casual',
     colors: [
@@ -450,7 +450,7 @@ const seedProducts = [
     description:
       'Hand-beveled Japanese Takiron acetate frame fitted with Carl Zeiss polarized nylon lenses and 5-barrel titanium hinges.',
     details: 'Japanese Acetate · Zeiss Polarized UV400 Lenses · Leather Case Included',
-    price: 175,
+    price: 5999,
     compareAtPrice: 0,
     categorySlug: 'accessories',
     dressStyle: 'Streetwear',
@@ -474,8 +474,8 @@ const seedProducts = [
     description:
       'Lofty two-ply pure Scottish cashmere loomed in Hawick and brushed with natural teasels for cloud-soft warmth.',
     details: '100% Pure Cashmere · Woven in Scotland · 190cm x 35cm',
-    price: 148,
-    compareAtPrice: 180,
+    price: 4899,
+    compareAtPrice: 5899,
     categorySlug: 'accessories',
     dressStyle: 'Formal',
     colors: [
@@ -499,8 +499,8 @@ const seedProducts = [
     description:
       '24oz waxed Scottish cotton canvas duffle reinforced with bridle leather handles, solid brass feet, and cabin-compliant sizing.',
     details: '24oz Waxed Canvas · Bridle Leather Trim · 42L Cabin Capacity',
-    price: 295,
-    compareAtPrice: 340,
+    price: 10499,
+    compareAtPrice: 12499,
     categorySlug: 'accessories',
     dressStyle: 'Casual',
     colors: [
@@ -523,8 +523,8 @@ const seedProducts = [
     description:
       'Breathable Belgian flax linen overshirt enzyme-softened for effortless summer layering with twin chest utility pockets.',
     details: '100% Belgian Flax Linen · Corozo Nut Buttons · Relaxed Boxy Cut',
-    price: 128,
-    compareAtPrice: 155,
+    price: 3999,
+    compareAtPrice: 4799,
     categorySlug: 'tops',
     dressStyle: 'Casual',
     colors: [
@@ -547,8 +547,8 @@ const seedProducts = [
     description:
       'Soft-shouldered Neapolitan-inspired jacket in hopsack virgin wool, offering crisp structure without rigid canvas weight.',
     details: '100% Hopsack Virgin Wool · Half-Lined · Patch Pockets',
-    price: 340,
-    compareAtPrice: 410,
+    price: 12999,
+    compareAtPrice: 15499,
     categorySlug: 'outerwear',
     dressStyle: 'Formal',
     colors: [
@@ -571,8 +571,8 @@ const seedProducts = [
     description:
       'Ultra-lightweight perforated jacquard jersey engineered for high-output studio sessions with zero-chafe flatlock seams.',
     details: '88% Recycled Polyester, 12% Elastane · Anti-Odor Finish · Athletic Cut',
-    price: 58,
-    compareAtPrice: 70,
+    price: 1899,
+    compareAtPrice: 2299,
     categorySlug: 'tops',
     dressStyle: 'Athletic',
     colors: [
@@ -595,8 +595,8 @@ const seedProducts = [
     description:
       'Peached Italian cotton twill with 2% elastane comfort stretch, corozo button closure, and clean ankle taper.',
     details: '98% Organic Cotton, 2% Elastane · Garment Washed · Tapered Cut',
-    price: 124,
-    compareAtPrice: 145,
+    price: 3799,
+    compareAtPrice: 4499,
     categorySlug: 'bottoms',
     dressStyle: 'Casual',
     colors: [

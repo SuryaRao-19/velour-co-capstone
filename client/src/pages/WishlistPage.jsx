@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../utils/currency';
 
 export default function WishlistPage() {
   const { toggleWishlist } = useAuth();
@@ -18,6 +19,9 @@ export default function WishlistPage() {
       .then(({ data }) => {
         if (active) setItems(data.wishlist || []);
       })
+      .catch(() => {
+        if (active) toast.error('Could not load saved wishlist');
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -27,14 +31,22 @@ export default function WishlistPage() {
   }, []);
 
   const handleRemove = async (productId) => {
-    await toggleWishlist(productId);
-    setItems((prev) => prev.filter((p) => p._id !== productId));
-    toast.success('Removed from wishlist');
+    try {
+      await toggleWishlist(productId);
+      setItems((prev) => prev.filter((p) => p._id !== productId));
+      toast.success('Removed from wishlist');
+    } catch {
+      toast.error('Could not remove item from wishlist');
+    }
   };
 
   const handleMoveToCart = async (product) => {
-    await addToCart(product, 1, product.colors?.[0]?.name || '', product.sizes?.[0] || '', true);
-    toast.success(`Added "${product.title}" to bag`);
+    try {
+      await addToCart(product, 1, product.colors?.[0]?.name || '', product.sizes?.[0] || '', true);
+      toast.success(`Added "${product.title}" to bag`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not move item to bag');
+    }
   };
 
   return (
@@ -75,7 +87,7 @@ export default function WishlistPage() {
                 <Link to={`/product/${product._id}`} className="font-bold text-sm text-black hover:underline block truncate">
                   {product.title}
                 </Link>
-                <p className="text-base font-extrabold text-black">${product.price}</p>
+                <p className="text-base font-extrabold text-black">{formatINR(product.price)}</p>
                 <div className="flex gap-2">
                   <button
                     type="button"

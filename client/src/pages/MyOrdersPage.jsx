@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Package, ChevronRight } from 'lucide-react';
 import API from '../services/api';
+import { formatINR } from '../utils/currency';
 
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
@@ -39,7 +40,7 @@ export default function MyOrdersPage() {
                 <div>
                   <p className="font-mono text-xs font-bold text-black/60">{ord.orderRef || ord._id}</p>
                   <p className="text-sm font-bold text-black mt-0.5">
-                    {ord.orderItems?.length || 0} item(s) &bull; ${ord.totalPrice.toFixed(2)}
+                    {ord.orderItems?.length || 0} item(s) &bull; {formatINR(ord.totalPrice)}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">

@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import API from '../services/api';
+import { formatINR } from '../utils/currency';
 
 const STEPS = ['Placed', 'Confirmed', 'Shipped', 'Delivered'];
 
@@ -141,13 +142,35 @@ export default function OrderDetailsPage() {
                   </p>
                 </div>
               </div>
-              <span className="font-bold tabular-nums">${(it.price * it.quantity).toFixed(2)}</span>
+              <span className="font-bold tabular-nums">{formatINR(it.price * it.quantity)}</span>
             </div>
           ))}
         </div>
+        <div className="pt-3 border-t border-black/10 space-y-1.5 text-xs text-black/65">
+          <div className="flex justify-between">
+            <span>Subtotal</span>
+            <span className="font-semibold text-black tabular-nums">{formatINR(order.itemsPrice)}</span>
+          </div>
+          {order.discountPrice > 0 && (
+            <div className="flex justify-between text-[#FF3333]">
+              <span>Promo Discount {order.promoCode ? `(${order.promoCode})` : ''}</span>
+              <span className="font-semibold tabular-nums">-{formatINR(order.discountPrice)}</span>
+            </div>
+          )}
+          <div className="flex justify-between">
+            <span>Delivery Fee</span>
+            <span className="font-semibold text-black tabular-nums">
+              {order.shippingPrice === 0 ? 'Free' : formatINR(order.shippingPrice)}
+            </span>
+          </div>
+          <div className="flex justify-between">
+            <span>GST (12%)</span>
+            <span className="font-semibold text-black tabular-nums">{formatINR(order.taxPrice)}</span>
+          </div>
+        </div>
         <div className="pt-3 border-t border-black/10 flex justify-between font-extrabold text-base">
-          <span>Total Paid</span>
-          <span className="tabular-nums">${order.totalPrice.toFixed(2)}</span>
+          <span>{order.isPaid ? 'Total Paid' : 'Amount Due (COD)'}</span>
+          <span className="tabular-nums">{formatINR(order.totalPrice)}</span>
         </div>
       </div>
     </div>

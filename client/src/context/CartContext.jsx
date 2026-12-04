@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import API from '../services/api';
 import { useAuth } from './AuthContext';
+import { FREE_SHIPPING_THRESHOLD, STANDARD_DELIVERY_FEE, GST_RATE } from '../utils/currency';
 
 const CartContext = createContext();
 
@@ -23,13 +24,48 @@ export const CartProvider = ({ children }) => {
   });
 
   useEffect(() => {
+    const handleLogout = () => {
+      setCartItems([]);
+      setPromoCode('');
+      setDrawerOpen(false);
+    };
+    window.addEventListener('velour:logout', handleLogout);
+    return () => window.removeEventListener('velour:logout', handleLogout);
+  }, []);
+
+  useEffect(() => {
     if (!user?.token) return;
     let active = true;
-    API.get('/api/cart')
-      .then(({ data }) => {
+
+    const syncCart = async () => {
+      try {
+        const guestRaw = localStorage.getItem('velour_cart');
+        const guestItems = guestRaw ? JSON.parse(guestRaw) : [];
+
+        if (Array.isArray(guestItems) && guestItems.length > 0) {
+          for (const item of guestItems) {
+            try {
+              await API.post('/api/cart', {
+                productId: item.product,
+                quantity: item.quantity || 1,
+                selectedColor: item.selectedColor || '',
+                selectedSize: item.selectedSize || '',
+              });
+            } catch {
+              /* ignore out-of-stock guest items */
+            }
+          }
+          localStorage.removeItem('velour_cart');
+        }
+
+        const { data } = await API.get('/api/cart');
         if (active) setCartItems(data.items || []);
-      })
-      .catch(() => {});
+      } catch {
+        /* ignore fetch failures */
+      }
+    };
+
+    syncCart();
     return () => {
       active = false;
     };
@@ -63,7 +99,10 @@ export const CartProvider = ({ children }) => {
       );
       if (idx > -1) {
         const updated = [...prev];
-        updated[idx].quantity = Math.min(updated[idx].quantity + qty, product.stock);
+        updated[idx] = {
+          ...updated[idx],
+          quantity: Math.min(updated[idx].quantity + qty, product.stock),
+        };
         return updated;
       }
       return [
@@ -141,7 +180,7 @@ export const CartProvider = ({ children }) => {
     const clean = (code || '').trim().toUpperCase();
     if (!clean) {
       setPromoCode('');
-      return { valid: true, message: 'Promo code cleared' };
+      return { valid: true, message: 'Promo code removed' };
     }
     if (PROMO_RATES[clean]) {
       setPromoCode(clean);
@@ -150,15 +189,16 @@ export const CartProvider = ({ children }) => {
     return { valid: false, message: 'Invalid promo code. Try VELOUR10 or WELCOME15.' };
   };
 
-  const itemsPrice = Number(
-    cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0).toFixed(2)
+  const itemsPrice = Math.round(
+    cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0)
   );
   const discountRate = PROMO_RATES[promoCode] || 0;
-  const discountPrice = Number((itemsPrice * discountRate).toFixed(2));
+  const discountPrice = Math.round(itemsPrice * discountRate);
   const discountedSubtotal = Math.max(0, itemsPrice - discountPrice);
-  const shippingPrice = discountedSubtotal >= 150 || itemsPrice === 0 ? 0 : 15;
-  const taxPrice = Number((discountedSubtotal * 0.08).toFixed(2));
-  const totalPrice = Number((discountedSubtotal + shippingPrice + taxPrice).toFixed(2));
+  const shippingPrice =
+    discountedSubtotal >= FREE_SHIPPING_THRESHOLD || itemsPrice === 0 ? 0 : STANDARD_DELIVERY_FEE;
+  const taxPrice = Math.round(discountedSubtotal * GST_RATE);
+  const totalPrice = discountedSubtotal + shippingPrice + taxPrice;
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
