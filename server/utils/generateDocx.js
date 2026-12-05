@@ -31,18 +31,24 @@ const createDocx = async () => {
           bullet('Frontend', 'React 19, Vite 6, Tailwind CSS v4, Syne + Plus Jakarta Sans, Framer Motion ScrollReveal, Lenis smooth scrolling, Zod, and Sonner.'),
           bullet('Backend', 'Node.js, Express.js REST API, JWT Bearer authentication, Bcrypt password hashing, and Zod validation.'),
           bullet('Database', 'MongoDB + Mongoose ODM across 6 collections: User, Category, Product, Cart, Review, Order.'),
-          bullet('Testing', '9 automated integration tests using Supertest and MongoMemoryServer (100% pass rate).'),
+          bullet('Testing & Deployment', '9 automated integration tests using Supertest and MongoMemoryServer (100% pass rate), plus Vercel serverless config (vercel.json + api/index.js).'),
 
-          heading('3. Key Features & Architecture'),
+          heading('3. Development Process'),
+          bullet('Phase 1 — Domain & Schema Design', 'Designed normalized Mongoose schemas (User, Category, Product, Cart, Review, Order) with indexing on slugs, unique cart ownership, and one-review-per-buyer constraints.'),
+          bullet('Phase 2 — REST API & RBAC', 'Built modular Express controllers wrapped in asyncHandler with JWT Bearer protection, role-based admin middleware, and atomic MongoDB stock updates.'),
+          bullet('Phase 3 — Editorial UI & INR Localization', 'Engineered the monochrome + stone React storefront with ScrollReveal animations, interactive image lightbox, Indian INR formatting (en-IN), 12% GST math, and 6-digit PIN checkout validation.'),
+          bullet('Phase 4 — Verification & Packaging', 'Verified 9/9 API integration tests, 0-error oxlint static analysis, Vite production bundle, and Vercel serverless entry point.'),
+
+          heading('4. Key Features & Architecture'),
           bullet('Filterable Fashion Catalogue', 'Sidebar filter engine supporting category, dressStyle, color swatch, size, INR (₹) price range, keyword search, sorting, and pagination.'),
           bullet('Slide-Over Cart Drawer & DB Sync', 'Logged-in shopper carts persist in MongoDB Cart collection with live complimentary-shipping meter (free above ₹2,999), 12% GST summary, and promo codes (VELOUR10, WELCOME15).'),
           bullet('Verified Reviews & Order Lifecycle', 'Server-recomputed order totals in INR via pricing.js helper, UPI/Card/COD checkout modes, atomic stock decrement, verified-buyer review badges, and customer order cancellation with stock restoration.'),
 
-          heading('4. Difficulties Faced & Solutions'),
-          bullet('Multi-Facet Apparel Filtering', 'Built flexible Mongoose query composition for dressStyle, colors.name, sizes, price bounds, and keyword regex without index collisions.'),
+          heading('5. Difficulties Faced & Solutions'),
+          bullet('Multi-Facet Apparel Filtering', 'Built flexible Mongoose query composition for dressStyle, colors.name, sizes, price bounds, and keyword regex with safe unknown-category short-circuiting.'),
           bullet('Preventing Client Price Tampering', 'Server-side checkout recalculates line totals, promo discounts, Indian delivery fee (free >= ₹2,999, else ₹149), and 12% GST directly from MongoDB Product records.'),
 
-          heading('5. Demo Credentials (Password: demo1234)'),
+          heading('6. Demo Credentials (Password: demo1234)'),
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
             rows: [
