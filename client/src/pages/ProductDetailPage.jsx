@@ -371,31 +371,60 @@ export default function ProductDetailPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`py-4 font-semibold border-b-2 transition-colors cursor-pointer ${
-                  activeTab === t.id ? 'border-black text-black' : 'border-transparent text-black/50 hover:text-black'
+                className={`relative py-4 font-semibold transition-colors cursor-pointer ${
+                  activeTab === t.id ? 'text-black' : 'text-black/50 hover:text-black'
                 }`}
               >
                 {t.label}
+                {activeTab === t.id && (
+                  <motion.span
+                    layoutId="detailTabUnderline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-px h-0.5 bg-black"
+                  />
+                )}
               </button>
             ))}
           </div>
 
-          {activeTab === 'details' && (
-            <div className="p-8 rounded-3xl bg-[#F7F6F5] border border-black/10 space-y-3 text-sm text-black/75">
-              <p className="font-bold text-black text-base">Fabric & Construction</p>
-              <p>{product.details || product.description}</p>
-            </div>
-          )}
+          <AnimatePresence mode="wait">
+            {activeTab === 'details' && (
+              <motion.div
+                key="details"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="p-8 rounded-3xl bg-[#F7F6F5] border border-black/10 space-y-3 text-sm text-black/75"
+              >
+                <p className="font-bold text-black text-base">Fabric & Construction</p>
+                <p>{product.details || product.description}</p>
+              </motion.div>
+            )}
 
-          {activeTab === 'shipping' && (
-            <div className="p-8 rounded-3xl bg-[#F7F6F5] border border-black/10 space-y-2 text-sm text-black/75">
-              <p className="font-bold text-black text-base">Fit, Returns & Dispatch</p>
-              <p>Complimentary express shipping across India on orders over ₹2,999. Prices exclude 12% GST calculated at checkout. Easy 15-day exchanges and returns unworn with tags attached.</p>
-            </div>
-          )}
+            {activeTab === 'shipping' && (
+              <motion.div
+                key="shipping"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="p-8 rounded-3xl bg-[#F7F6F5] border border-black/10 space-y-2 text-sm text-black/75"
+              >
+                <p className="font-bold text-black text-base">Fit, Returns & Dispatch</p>
+                <p>Complimentary express shipping across India on orders over ₹2,999. Prices exclude 12% GST calculated at checkout. Easy 15-day exchanges and returns unworn with tags attached.</p>
+              </motion.div>
+            )}
 
-          {activeTab === 'reviews' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {activeTab === 'reviews' && (
+              <motion.div
+                key="reviews"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+              >
               <div className="lg:col-span-5 p-6 rounded-[20px] border border-black/10 space-y-4 h-fit">
                 <h3 className="font-bold text-lg text-black">Write a Review</h3>
                 {user ? (
@@ -479,8 +508,9 @@ export default function ProductDetailPage() {
                   ))
                 )}
               </div>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
       </ScrollReveal>
 

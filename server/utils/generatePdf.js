@@ -123,7 +123,7 @@ const html = `<!DOCTYPE html>
     <strong>VELOUR.CO</strong> was conceived to bridge the gap between generic CRUD student stores and modern direct-to-consumer (D2C) fashion flagships tailored for Indian shoppers. Rather than building a plain catalog, the storefront adopts a high-contrast monochrome and warm stone visual language (<span class="code">#F2F0F1</span> / <span class="code">#F0EEED</span>) paired with expressive typography (<em>Syne</em> + <em>Plus Jakarta Sans</em>) and tactile product inspection workflows.
   </p>
   <p>
-    Every commercial rule is localized for Indian e-commerce: all 24 curated garments are priced in <strong>Indian Rupees (&#8377;)</strong> formatted via <span class="code">en-IN</span> grouping, express delivery becomes complimentary at <strong>&#8377;2,999</strong> (&#8377;149 below threshold), invoices calculate <strong>12% GST</strong>, and checkout validates 6-digit Indian PIN codes alongside <span class="code">+91</span> mobile numbers with UPI (GPay / PhonePe), Razorpay Sandbox Card, and Cash on Delivery (COD) options.
+    Every commercial rule is localized for Indian e-commerce: all 32 curated garments are priced in <strong>Indian Rupees (&#8377;)</strong> formatted via <span class="code">en-IN</span> grouping, express delivery becomes complimentary at <strong>&#8377;2,999</strong> (&#8377;149 below threshold), invoices calculate <strong>12% GST</strong>, and checkout validates 6-digit Indian PIN codes alongside <span class="code">+91</span> mobile numbers with UPI (GPay / PhonePe), Razorpay Sandbox Card, and Cash on Delivery (COD) options.
   </p>
 
   <h2>2. Technology Stack</h2>
@@ -149,7 +149,7 @@ const html = `<!DOCTYPE html>
 
   <h2>4. Core Features</h2>
   <ul>
-    <li><strong>24-Item Curated Fashion Catalog:</strong> Five departments (Outerwear &amp; Coats, Knitwear &amp; Tees, Trousers &amp; Denim, Footwear, Bags &amp; Accessories) filterable by department, dress style, color swatch, size, INR price range, search keyword, and sort order.</li>
+    <li><strong>32-Item Curated Fashion Catalog:</strong> Five departments (Outerwear &amp; Coats, Knitwear &amp; Tees, Trousers &amp; Denim, Footwear, Bags &amp; Accessories) filterable by department, dress style, color swatch, size, INR price range, search keyword, and sort order.</li>
     <li><strong>Interactive Image Gallery &amp; Lightbox:</strong> Hover crossfade between primary and secondary garment photography on cards plus click-to-zoom modal lightbox with keyboard arrow/Escape navigation.</li>
     <li><strong>Persistent MongoDB Cart &amp; Wishlist:</strong> Guest selections store in <span class="code">localStorage</span> and automatically merge into the shopper&#39;s MongoDB <span class="code">Cart</span> upon sign-in, displaying a live &#8377;2,999 free-shipping progress meter.</li>
     <li><strong>Promo Codes, Secure Checkout &amp; Lifecycle:</strong> Supports promo codes <span class="code">VELOUR10</span> (10% off) and <span class="code">WELCOME15</span> (15% off), validates addresses with Zod, performs atomic <span class="code">$inc</span> stock decrements, supports 4-stage order tracking, and restores stock if a placed order is cancelled.</li>

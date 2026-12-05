@@ -202,7 +202,7 @@ export default function ShopPage() {
     if (maxPrice) params.set('maxPrice', maxPrice);
     if (sort) params.set('sort', sort);
     params.set('page', page);
-    params.set('limit', 12);
+    params.set('limit', 16);
     return params.toString();
   }, [keyword, category, style, color, size, newArrivals, minPrice, maxPrice, sort, page]);
 
@@ -344,7 +344,11 @@ export default function ShopPage() {
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
               {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div key={n} className="aspect-[4/5] rounded-[20px] bg-[#F0EEED] animate-pulse" />
+                <div key={n} className="space-y-3">
+                  <div className="aspect-[4/5] rounded-[20px] bg-[#F0EEED] animate-pulse" />
+                  <div className="h-4 w-3/4 rounded-full bg-[#F0EEED] animate-pulse" />
+                  <div className="h-4 w-1/3 rounded-full bg-[#F0EEED] animate-pulse" />
+                </div>
               ))}
             </div>
           ) : products.length === 0 ? (

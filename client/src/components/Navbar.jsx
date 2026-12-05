@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   ShoppingBag,
   Heart,
@@ -20,6 +20,7 @@ export default function Navbar() {
   const { user, isAdmin, logout } = useAuth();
   const { cartCount, setDrawerOpen } = useCart();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -80,11 +81,28 @@ export default function Navbar() {
         </div>
 
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-black/80">
-          <Link to="/shop" className="hover:text-black transition-colors">Shop</Link>
-          <Link to="/shop?newArrivals=true" className="hover:text-black transition-colors">New Arrivals</Link>
-          <Link to="/shop?category=outerwear" className="hover:text-black transition-colors">Outerwear</Link>
-          <Link to="/shop?style=Formal" className="hover:text-black transition-colors">Tailoring</Link>
-          <Link to="/shop?style=Streetwear" className="hover:text-black transition-colors">Streetwear</Link>
+          {[
+            { label: 'Shop', to: '/shop', active: location.pathname === '/shop' && !location.search },
+            { label: 'New Arrivals', to: '/shop?newArrivals=true', active: location.search.includes('newArrivals=true') },
+            { label: 'Outerwear', to: '/shop?category=outerwear', active: location.search.includes('category=outerwear') },
+            { label: 'Tailoring', to: '/shop?style=Formal', active: location.search.includes('style=Formal') },
+            { label: 'Streetwear', to: '/shop?style=Streetwear', active: location.search.includes('style=Streetwear') },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className={`relative py-1 transition-colors ${item.active ? 'text-black font-bold' : 'hover:text-black'}`}
+            >
+              {item.label}
+              {item.active && (
+                <motion.span
+                  layoutId="navActiveIndicator"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-black"
+                />
+              )}
+            </Link>
+          ))}
         </nav>
 
         <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md relative">

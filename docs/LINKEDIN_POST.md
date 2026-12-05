@@ -1,14 +1,29 @@
-# LinkedIn Post — VELOUR.CO Capstone Launch
+Excited to share VELOUR.CO — a full-stack MERN fashion & apparel e-commerce web application built for modern luxury shopping! 🧥✨
 
-Excited to share **VELOUR.CO**, my full-stack MERN E-Commerce Capstone Project!
+I designed and built VELOUR.CO from the ground up with a focus on editorial design, clean REST architecture, and end-to-end Indian commerce workflows for both shoppers and store administrators.
 
-Instead of building a generic template, I designed an editorial contemporary fashion storefront backed by a complete Node.js, Express, and MongoDB architecture:
+What’s inside:
 
-- **24-Item Curated Apparel Catalogue:** Multi-angle photography, hover image crossfade, click-to-zoom Lightbox, color swatches, and size selectors.
-- **Multi-Facet Filtering & Dress Style Bento:** Filter by department, dress style (`Casual`, `Formal`, `Streetwear`, `Athletic`), color, size, and price range.
-- **Persistent MongoDB Cart & Wishlist:** Slide-over Cart Drawer synced to MongoDB, promo codes (`VELOUR10`, `WELCOME15`), and saved wishlist.
-- **Verified Reviews & Order Lifecycle:** Server-verified checkout totals, atomic stock updates, 4-stage tracking, order cancellation with stock restoration, and an Admin Control Suite.
+🔹 Role-Based Customer & Admin Portals: Separate workflows for Shoppers (multi-facet catalog filtering, wishlist saving, persistent MongoDB bag, promo codes, and checkout) and Admins (live revenue dashboard, inventory CRUD, category management, and order fulfillment).
 
-**Tech Stack:** MongoDB · Express.js · React 19 · Node.js · Tailwind CSS v4 · Framer Motion · Lenis · Zod · Supertest (9/9 integration tests passing)
+🔹 Editorial Storefront & 32-Garment Catalog: Built with React 19, Vite, Tailwind CSS v4, Framer Motion route/tab transitions, Lenis smooth scroll, dual-angle hover crossfades, and a full-screen zoom lightbox.
 
-#MERNStack #FullStackDevelopment #ReactJS #NodeJS #MongoDB #Ecommerce #WebDevelopment #CapstoneProject
+🔹 Localized INR Checkout & Live Order Tracking: Full Indian Rupee (₹) pricing with 12% GST invoice computation, ₹2,999 complimentary express shipping meter, 6-digit PIN & +91 mobile validation, UPI / Card / COD flows, atomic stock decrements, and 4-stage tracking (Placed → Confirmed → Shipped → Delivered).
+
+🔹 Secure Auth, Verified Reviews & Testing: JWT Bearer authentication, bcryptjs password hashing, Zod validation, server-side total recalculation, verified-buyer review badges, and 9/9 passing Supertest API integration tests.
+
+Tech Stack:
+- Frontend: React 19, Vite 6, Tailwind CSS v4, Framer Motion (hosted on Vercel)
+- Backend: Node.js, Express.js REST API with Serverless Functions (hosted on Vercel)
+- Database: MongoDB Atlas & Mongoose ODM
+
+Live Links:
+🌐 Live App: https://velour-commerce.vercel.app
+⚙️ Health API: https://velour-commerce.vercel.app/api/health
+💻 GitHub: https://github.com/SuryaRao-19/velour-co-capstone
+
+(1-click demo accounts are available on the Sign In page: customer@velour.co / admin@velour.co · Password: demo1234)
+
+Would love to hear your feedback or thoughts!
+
+#MERN #ReactJS #NodeJS #MongoDB #ExpressJS #FullStackDevelopment #WebDevelopment #TailwindCSS #JavaScript #ProjectShowcase

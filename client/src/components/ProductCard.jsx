@@ -54,10 +54,10 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="group flex flex-col">
+    <div className="group flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1">
       <Link
         to={`/product/${product._id}`}
-        className="relative aspect-[4/5] rounded-[20px] bg-[#F0EEED] overflow-hidden mb-3.5"
+        className="relative aspect-[4/5] rounded-[20px] bg-[#F0EEED] overflow-hidden mb-3.5 shadow-xs group-hover:shadow-md transition-shadow duration-300"
       >
         <img
           src={primaryImage}
@@ -83,7 +83,7 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={handleWishlist}
           aria-label="Toggle wishlist"
-          className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur-xs text-black hover:scale-105 transition-transform shadow-xs z-10 cursor-pointer"
+          className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur-xs text-black hover:scale-110 active:scale-95 transition-transform shadow-xs z-10 cursor-pointer"
         >
           <Heart className={cn('w-4 h-4', isFavorited ? 'fill-rose-500 text-rose-500' : '')} />
         </button>

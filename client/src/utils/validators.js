@@ -11,6 +11,6 @@ export const shippingAddressSchema = z.object({
     .regex(/^\d{6}$/, 'Enter a valid 6-digit Indian PIN code.'),
   phone: z
     .string()
-    .trim()
-    .regex(/^(\+91[\s-]?)?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number.'),
+    .transform((v) => v.replace(/[\s-]/g, ''))
+    .pipe(z.string().regex(/^(\+91)?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number.')),
 });
