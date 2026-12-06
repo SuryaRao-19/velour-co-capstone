@@ -116,6 +116,10 @@ const html = `<!DOCTYPE html>
       <div><div class="meta-label">Architecture</div><div class="meta-val">MongoDB &middot; Express &middot; React &middot; Node</div></div>
       <div><div class="meta-label">Currency &amp; Tax</div><div class="meta-val">INR (&#8377;) &amp; 12% GST</div></div>
     </div>
+    <div class="callout" style="margin-top:10px; margin-bottom:0;">
+      <strong>GitHub Repository:</strong> <a href="https://github.com/SuryaRao-19/velour-co-capstone" style="color:#111111;">https://github.com/SuryaRao-19/velour-co-capstone</a><br/>
+      <strong>Live Deployment:</strong> <a href="https://velour-commerce.vercel.app" style="color:#111111;">https://velour-commerce.vercel.app</a>
+    </div>
   </div>
 
   <h2>1. Project Idea &amp; Story</h2>
@@ -181,8 +185,10 @@ const html = `<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h2>6. Verification Summary &amp; Demo Access</h2>
+  <h2>6. Project Links, Verification Summary &amp; Demo Access</h2>
   <div class="callout">
+    <strong>GitHub Repository:</strong> <a href="https://github.com/SuryaRao-19/velour-co-capstone" style="color:#111111;">https://github.com/SuryaRao-19/velour-co-capstone</a><br/>
+    <strong>Live Deployment:</strong> <a href="https://velour-commerce.vercel.app" style="color:#111111;">https://velour-commerce.vercel.app</a><br/>
     <strong>Verified Checks:</strong> 9/9 Supertest + MongoMemoryServer API tests passed &bull; <span class="code">oxlint</span>: 0 warnings, 0 errors across 36 files &bull; Vite production build compiled cleanly.<br/>
     <strong>Demo Accounts (Password: <span class="code">demo1234</span>):</strong> Customer (<span class="code">customer@velour.co</span>) &middot; Admin (<span class="code">admin@velour.co</span>) &bull; Promo Codes: <span class="code">VELOUR10</span>, <span class="code">WELCOME15</span>
   </div>

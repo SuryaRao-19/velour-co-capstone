@@ -20,7 +20,9 @@ const createDocx = async () => {
         children: [
           new Paragraph({ text: 'CAPSTONE PROJECT DOCUMENTATION', heading: HeadingLevel.TITLE, spacing: { after: 150 } }),
           new Paragraph({ text: 'VELOUR.CO — Editorial Fashion & Apparel E-Commerce Platform', heading: HeadingLevel.HEADING_1, spacing: { after: 220 } }),
-          body('Domain: Project 03 — E-Commerce Platform | Stack: MongoDB, Express.js, React 19, Node.js (MERN)'),
+          body('Domain: Project 03 — E-Commerce Platform | Stack: MongoDB Atlas, Express.js, React 19, Node.js (MERN)'),
+          bullet('GitHub Repository Link', 'https://github.com/SuryaRao-19/velour-co-capstone'),
+          bullet('Live Deployment Link', 'https://velour-commerce.vercel.app'),
 
           heading('1. Project Idea & Story'),
           body(
@@ -40,7 +42,7 @@ const createDocx = async () => {
           bullet('Phase 4 — Verification & Packaging', 'Verified 9/9 API integration tests, 0-error oxlint static analysis, Vite production bundle, and Vercel serverless entry point.'),
 
           heading('4. Key Features & Architecture'),
-          bullet('Filterable Fashion Catalogue', 'Sidebar filter engine supporting category, dressStyle, color swatch, size, INR (₹) price range, keyword search, sorting, and pagination.'),
+          bullet('Filterable Fashion Catalogue', 'Sidebar filter engine supporting category, dressStyle, color swatch, size, INR (₹) price range, keyword search, sorting, and pagination across 32 curated garments.'),
           bullet('Slide-Over Cart Drawer & DB Sync', 'Logged-in shopper carts persist in MongoDB Cart collection with live complimentary-shipping meter (free above ₹2,999), 12% GST summary, and promo codes (VELOUR10, WELCOME15).'),
           bullet('Verified Reviews & Order Lifecycle', 'Server-recomputed order totals in INR via pricing.js helper, UPI/Card/COD checkout modes, atomic stock decrement, verified-buyer review badges, and customer order cancellation with stock restoration.'),
 
